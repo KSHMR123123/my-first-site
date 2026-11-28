@@ -3,21 +3,315 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>我的第一个网页</title>
+<title>PULSE AUDIO — 专业 VST 音频插件</title>
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,"Microsoft YaHei",sans-serif;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;text-align:center;}
-  .box{padding:40px;}
-  h1{font-size:38px;margin:0 0 16px;}
-  p{font-size:18px;opacity:.9;margin:8px 0;}
-  .tag{display:inline-block;margin-top:24px;padding:8px 18px;border:1px solid rgba(255,255,255,.55);border-radius:999px;font-size:14px;}
+:root{
+  --ink:#0c0a09; --primary:#292524; --primary-active:#0c0a09;
+  --body:#4e4e4e; --muted:#777169; --muted-soft:#a8a29e;
+  --canvas:#f5f5f5; --canvas-soft:#fafafa; --card:#ffffff;
+  --hairline:#e7e5e4; --hairline-strong:#d6d3d1; --surface-strong:#f0efed;
+  --mint:#a7e5d3; --peach:#f4c5a8; --lav:#c8b8e0; --sky:#a8c8e8; --rose:#e8b8c4;
+  --serif:Georgia,'Times New Roman','Songti SC','STSong',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif;
+  --shadow:0 4px 16px rgba(0,0,0,.04);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;letter-spacing:.16px;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+.container{max-width:1200px;margin:0 auto;padding:0 24px;}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.96px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+
+/* nav */
+nav{border-bottom:1px solid var(--hairline);background:rgba(245,245,245,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:50;}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;}
+.brand{font-family:var(--serif);font-size:21px;font-weight:400;letter-spacing:1px;}
+.brand b{font-weight:700;color:var(--muted);}
+.nav-links{display:flex;gap:30px;font-size:15px;font-weight:500;}
+.nav-links a{color:var(--body);transition:color .2s;}
+.nav-links a:hover{color:var(--ink);}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:9999px;font-size:15px;font-weight:500;cursor:pointer;border:1px solid transparent;transition:all .2s;white-space:nowrap;}
+.btn-primary{background:var(--primary);color:#fff;}
+.btn-primary:hover{background:var(--primary-active);}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--hairline-strong);}
+.btn-outline:hover{border-color:var(--ink);}
+
+/* hero */
+.hero{position:relative;text-align:center;padding:110px 0 92px;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(72px);opacity:.55;z-index:0;pointer-events:none;}
+.o1{width:430px;height:430px;background:var(--lav);left:-90px;top:-60px;}
+.o2{width:380px;height:380px;background:var(--mint);right:-70px;top:10px;}
+.o3{width:330px;height:330px;background:var(--peach);left:44%;bottom:-140px;}
+.hero .container{position:relative;z-index:1;}
+h1{font-family:var(--serif);font-weight:300;font-size:64px;line-height:1.05;letter-spacing:-1.9px;margin-bottom:24px;}
+.hero p{max-width:600px;margin:0 auto 34px;color:var(--body);font-size:18px;}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* section */
+section{padding:64px 0;}
+.sec-head{text-align:center;margin-bottom:36px;}
+h2.sec-title{font-family:var(--serif);font-weight:300;font-size:36px;letter-spacing:-.36px;}
+
+/* categories */
+.cats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:40px;}
+.cat{font-size:12px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;padding:9px 17px;border-radius:9999px;background:var(--surface-strong);color:var(--ink);cursor:pointer;border:1px solid transparent;transition:all .2s;user-select:none;}
+.cat:hover{background:#e7e5e4;}
+.cat.active{background:var(--ink);color:#fff;}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.card{background:var(--card);border:1px solid var(--hairline);border-radius:16px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease;}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.thumb{height:172px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.thumb .blob{position:absolute;width:230px;height:230px;border-radius:50%;filter:blur(34px);opacity:.8;}
+.thumb svg{position:relative;z-index:1;width:100%;height:100%;}
+.card-body{padding:22px 24px 24px;}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;padding:4px 10px;border-radius:9999px;background:var(--surface-strong);color:var(--primary);margin-bottom:12px;}
+.card h3{font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:8px;}
+.card p{color:var(--body);font-size:15px;line-height:1.55;margin-bottom:18px;min-height:70px;}
+.card-foot{display:flex;align-items:center;justify-content:space-between;}
+.price{font-weight:600;font-size:16px;}
+.price small{font-weight:400;color:var(--muted);font-size:13px;}
+.more{font-size:14px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--hairline-strong);padding-bottom:2px;transition:border-color .2s;}
+.more:hover{border-color:var(--ink);}
+
+/* about */
+.about{background:var(--canvas-soft);border:1px solid var(--hairline);border-radius:24px;padding:72px 48px;position:relative;overflow:hidden;text-align:center;}
+.about .orb{opacity:.4;}
+.about h2{font-family:var(--serif);font-weight:300;font-size:40px;letter-spacing:-.5px;margin-bottom:18px;position:relative;z-index:1;}
+.about p{max-width:640px;margin:0 auto;color:var(--body);font-size:17px;position:relative;z-index:1;}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;padding:40px 0 8px;}
+.stat .num{font-family:var(--serif);font-weight:300;font-size:46px;letter-spacing:-1px;}
+.stat .lbl{color:var(--muted);font-size:14px;margin-top:6px;}
+
+/* cta */
+.cta-band{text-align:center;padding:96px 0;}
+.cta-band h2{font-family:var(--serif);font-weight:300;font-size:44px;letter-spacing:-.8px;margin-bottom:16px;}
+.cta-band p{color:var(--body);margin-bottom:28px;}
+
+/* footer */
+footer{border-top:1px solid var(--hairline);padding:56px 0 40px;color:var(--body);font-size:15px;}
+.foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:36px;}
+.foot-col h4{font-size:13px;font-weight:600;letter-spacing:.96px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+.foot-col a{display:block;color:var(--body);font-size:15px;margin-bottom:10px;transition:color .2s;}
+.foot-col a:hover{color:var(--ink);}
+.copy{margin-top:40px;padding-top:24px;border-top:1px solid var(--hairline);font-size:13px;color:var(--muted-soft);}
+
+@media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr);}h1{font-size:48px;}h2.sec-title{font-size:32px;}.stats{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:640px){.grid{grid-template-columns:1fr;}h1{font-size:34px;letter-spacing:-1px;}.nav-links{display:none;}.hero{padding:72px 0 56px;}.about{padding:44px 24px;}.cta-band h2{font-size:30px;}.cta-band{padding:64px 0;}}
 </style>
 </head>
 <body>
-  <div class="box">
-    <h1>👋 你好，我是 YG</h1>
-    <p>这是我的第一个网页</p>
-    <p>托管在 GitHub Pages 上，永久免费</p>
-    <div class="tag">✨ 正在学习做网站</div>
+
+<nav>
+  <div class="container nav-in">
+    <div class="brand">PULSE<b>·</b>AUDIO</div>
+    <div class="nav-links">
+      <a href="#products">插件</a>
+      <a href="#products">分类</a>
+      <a href="#about">关于</a>
+      <a href="#contact">支持</a>
+    </div>
+    <a href="#products" class="btn btn-primary">浏览插件</a>
   </div>
+</nav>
+
+<header class="hero">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="container">
+    <div class="eyebrow">VST3 / AU / AAX · 专业音频插件</div>
+    <h1>塑造属于你的声音</h1>
+    <p>为音乐制作人打造的合成器、效果器与混音工具。温暖的声音、直观的界面，让灵感自由流动。</p>
+    <div class="hero-cta">
+      <a href="#products" class="btn btn-primary">浏览全部插件</a>
+      <a href="#about" class="btn btn-outline">了解品牌</a>
+    </div>
+  </div>
+</header>
+
+<section id="products">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">产品分类</div>
+      <h2 class="sec-title">按类型挑选你的工具</h2>
+    </div>
+    <div class="cats">
+      <span class="cat active" data-cat="all">全部</span>
+      <span class="cat" data-cat="synth">合成器</span>
+      <span class="cat" data-cat="fx">效果器</span>
+      <span class="cat" data-cat="mix">混音</span>
+      <span class="cat" data-cat="master">母带</span>
+      <span class="cat" data-cat="sampler">采样器</span>
+    </div>
+    <div class="grid" id="grid">
+
+      <article class="card" data-cat="synth">
+        <div class="thumb" style="background:linear-gradient(135deg,#f6f3fb,#efe9f6)">
+          <div class="blob" style="background:var(--lav)"></div>
+          <svg viewBox="0 0 320 120" preserveAspectRatio="none"><path d="M0,60 Q16,18 32,60 T64,60 T96,60 T128,60 T160,60 T192,60 T224,60 T256,60 T288,60 T320,60" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".9"/></svg>
+        </div>
+        <div class="card-body">
+          <span class="tag">合成器</span>
+          <h3>Nebula</h3>
+          <p>粒子合成引擎，用千万颗声粒堆叠出流动、演化的音色纹理，从氛围铺底到前卫音效。</p>
+          <div class="card-foot"><div class="price">¥899 <small>永久授权</small></div><a href="#" class="more">了解更多</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="fx">
+        <div class="thumb" style="background:linear-gradient(135deg,#f1f6fb,#e6effa)">
+          <div class="blob" style="background:var(--sky)"></div>
+          <svg viewBox="0 0 320 120" preserveAspectRatio="none"><path d="M0,60 Q16,80 32,60 T64,60 T96,60 T128,60 T160,60 T192,60 T224,60 T256,60 T288,60 T320,60" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".9"/></svg>
+        </div>
+        <div class="card-body">
+          <span class="tag">效果器</span>
+          <h3>Prism EQ</h3>
+          <p>动态均衡器，每个频段都带独立的动态控制，透明而精准，让混音保有生命力。</p>
+          <div class="card-foot"><div class="price">¥699 <small>永久授权</small></div><a href="#" class="more">了解更多</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="fx">
+        <div class="thumb" style="background:linear-gradient(135deg,#f0faf6,#e3f6ee)">
+          <div class="blob" style="background:var(--mint)"></div>
+          <svg viewBox="0 0 320 120" preserveAspectRatio="none"><path d="M0,60 Q20,30 40,60 T80,60 T120,60 T160,60 T200,60 T240,60 T280,60 T320,60" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".9"/></svg>
+        </div>
+        <div class="card-body">
+          <span class="tag">效果器</span>
+          <h3>HaloVerb</h3>
+          <p>空间混响，算法建模真实厅堂与板式混响，尾音细腻绵长，一推就出高级感。</p>
+          <div class="card-foot"><div class="price">¥649 <small>永久授权</small></div><a href="#" class="more">了解更多</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="fx">
+        <div class="thumb" style="background:linear-gradient(135deg,#fdf5ef,#faeadf)">
+          <div class="blob" style="background:var(--peach)"></div>
+          <svg viewBox="0 0 320 120" preserveAspectRatio="none"><path d="M0,60 Q24,95 48,60 T96,60 T144,60 T192,60 T240,60 T288,60 T320,60" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".9"/></svg>
+        </div>
+        <div class="card-body">
+          <span class="tag">效果器</span>
+          <h3>DeepBass</h3>
+          <p>低频塑形器，为底鼓与贝斯注入扎实下潜，同时保持中高频干净利落。</p>
+          <div class="card-foot"><div class="price">¥499 <small>永久授权</small></div><a href="#" class="more">了解更多</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="mix">
+        <div class="thumb" style="background:linear-gradient(135deg,#fdf1f4,#fbe7ec)">
+          <div class="blob" style="background:var(--rose)"></div>
+          <svg viewBox="0 0 320 120" preserveAspectRatio="none"><path d="M0,60 Q16,40 32,60 T64,60 T96,60 T128,60 T160,60 T192,60 T224,60 T256,60 T288,60 T320,60" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".9"/></svg>
+        </div>
+        <div class="card-body">
+          <span class="tag">混音</span>
+          <h3>Luma Comp</h3>
+          <p>总线压缩器，柔和的胶水质感与并行压缩，把整首曲子粘合成一个整体。</p>
+          <div class="card-foot"><div class="price">¥749 <small>永久授权</small></div><a href="#" class="more">了解更多</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="sampler">
+        <div class="thumb" style="background:linear-gradient(135deg,#f1f6fb,#e6effa)">
+          <div class="blob" style="background:var(--sky)"></div>
+          <svg viewBox="0 0 320 120" preserveAspectRatio="none"><path d="M0,60 Q12,25 24,60 T48,60 T72,60 T96,60 T120,60 T144,60 T168,60 T192,60 T216,60 T240,60 T264,60 T288,60 T320,60" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".9"/></svg>
+        </div>
+        <div class="card-body">
+          <span class="tag">采样器</span>
+          <h3>Orbit</h3>
+          <p>高级采样器，支持多速度时间拉伸与切片重组，把你的采样库变成乐器。</p>
+          <div class="card-foot"><div class="price">¥999 <small>永久授权</small></div><a href="#" class="more">了解更多</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="master">
+        <div class="thumb" style="background:linear-gradient(135deg,#f6f3fb,#efe9f6)">
+          <div class="blob" style="background:var(--lav)"></div>
+          <svg viewBox="0 0 320 120" preserveAspectRatio="none"><path d="M0,60 Q28,20 56,60 T112,60 T168,60 T224,60 T280,60 T320,60" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".9"/></svg>
+        </div>
+        <div class="card-body">
+          <span class="tag">母带</span>
+          <h3>Master Pro</h3>
+          <p>一体化母带套件，均衡、多段压缩、限幅一气呵成，让作品达到发行级响度。</p>
+          <div class="card-foot"><div class="price">¥1499 <small>永久授权</small></div><a href="#" class="more">了解更多</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="synth">
+        <div class="thumb" style="background:linear-gradient(135deg,#f0faf6,#e3f6ee)">
+          <div class="blob" style="background:var(--mint)"></div>
+          <svg viewBox="0 0 320 120" preserveAspectRatio="none"><path d="M0,60 Q40,15 80,60 T160,60 T240,60 T320,60" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".9"/></svg>
+        </div>
+        <div class="card-body">
+          <span class="tag">合成器</span>
+          <h3>Grain Field</h3>
+          <p>颗粒合成工作站，将任意音频打碎成可演奏的声粒，创造无限延展的音景。</p>
+          <div class="card-foot"><div class="price">¥799 <small>永久授权</small></div><a href="#" class="more">了解更多</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about">
+      <div class="orb" style="background:var(--lav);left:6%;top:-70px;width:320px;height:320px;"></div>
+      <div class="orb" style="background:var(--mint);right:4%;bottom:-90px;width:340px;height:340px;"></div>
+      <div class="eyebrow" style="position:relative;z-index:1">关于 PULSE AUDIO</div>
+      <h2>声音，从一颗脉冲开始</h2>
+      <p>我们是一群热爱声音的工程师与音乐人。十二年来，PULSE AUDIO 只专注一件事：做出既好听又好用的音频插件，让每一个想法都能被听见。</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="container">
+    <div class="stats">
+      <div class="stat"><div class="num">50+</div><div class="lbl">插件产品</div></div>
+      <div class="stat"><div class="num">120K</div><div class="lbl">制作人用户</div></div>
+      <div class="stat"><div class="num">4.9</div><div class="lbl">平均评分</div></div>
+      <div class="stat"><div class="num">12</div><div class="lbl">年行业经验</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="cta-band">
+  <div class="container">
+    <h2>开始创造你的下一种声音</h2>
+    <p>免费下载试用版，14 天完整功能体验。</p>
+    <a href="#products" class="btn btn-primary">免费试用</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col" style="max-width:280px">
+        <div class="brand" style="margin-bottom:16px">PULSE<b>·</b>AUDIO</div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.6">为音乐人打造的音频插件。<br>VST3 / AU / AAX 全平台支持。</p>
+      </div>
+      <div class="foot-col"><h4>产品</h4><a href="#products">合成器</a><a href="#products">效果器</a><a href="#products">混音</a><a href="#products">母带</a></div>
+      <div class="foot-col"><h4>支持</h4><a href="#">下载</a><a href="#">教程</a><a href="#">常见问题</a><a href="#">授权激活</a></div>
+      <div class="foot-col"><h4>公司</h4><a href="#about">关于我们</a><a href="#">博客</a><a href="#contact">联系</a></div>
+    </div>
+    <div class="copy">© 2026 PULSE AUDIO · 本站为演示示例，插件与品牌均为虚构。</div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.cat').forEach(function(c){
+  c.addEventListener('click', function(){
+    document.querySelectorAll('.cat').forEach(function(x){x.classList.remove('active');});
+    c.classList.add('active');
+    var k = c.dataset.cat;
+    document.querySelectorAll('#grid .card').forEach(function(card){
+      card.style.display = (k === 'all' || card.dataset.cat === k) ? '' : 'none';
+    });
+  });
+});
+</script>
 </body>
 </html>
